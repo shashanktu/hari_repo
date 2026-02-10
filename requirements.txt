@@ -1,0 +1,12 @@
+kivy
+kivymd
+google-generativeai
+joblib
+numpy
+lightgbm
+scikit-learn
+SpeechRecognition
+pyttsx3
+pyaudio
+plyer
+android

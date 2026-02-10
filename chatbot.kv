@@ -1,0 +1,59 @@
+#:import dp kivy.metrics.dp
+
+<ChatBubble>:
+    size_hint_y: None
+    height: self.minimum_height
+    padding: dp(6)
+
+    BoxLayout:
+        size_hint_x: 0.75
+        padding: dp(10)
+        pos_hint: root.bubble_pos
+
+        canvas.before:
+            Color:
+                rgba: (0.1, 0.6, 0.1, 1) if root.sender == "user" else (0.2, 0.2, 0.2, 1)
+            RoundedRectangle:
+                pos: self.pos
+                size: self.size
+                radius: [16]
+
+        Label:
+            text: root.text
+            color: (1, 1, 1, 1)
+            text_size: self.width, None
+            size_hint_y: None
+            height: self.texture_size[1]
+
+
+MDScreen:
+    BoxLayout:
+        orientation: "vertical"
+
+        MDTopAppBar:
+            title: "Agri AI ChatBot 🌱"
+            elevation: 4
+
+        ScrollView:
+            MDList:
+                id: chat_list
+
+        BoxLayout:
+            size_hint_y: None
+            height: dp(60)
+            padding: dp(6)
+            spacing: dp(6)
+
+            MDIconButton:
+                icon: "microphone"
+                on_release: app.voice_input()
+
+            MDTextField:
+                id: user_input
+                hint_text: "Speak or type your message..."
+                mode: "rectangle"
+                size_hint_x: 0.7
+
+            MDRaisedButton:
+                text: "Send"
+                on_release: app.send_message()
